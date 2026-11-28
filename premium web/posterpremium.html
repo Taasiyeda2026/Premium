@@ -100,6 +100,7 @@ body.panel-open #wrap{padding-right:344px}
 #poster .logo-area #logo-box img,
 #poster .logo-area #school-logo-img{
   width:100%;height:100%;object-fit:contain;object-position:center;
+  image-rendering:auto;-webkit-user-drag:none;
 }
 #poster .logo-area #school-logo-img{display:block}
 #poster .logo-area #logo-box::before,
@@ -478,7 +479,7 @@ body.digital-mode .flow-next-arrow{font-size:15px}
         <div id="school-logo-box" hidden><img id="school-logo-img" alt=""></div>
         <div class="logo-header-divider" id="logo-header-divider" hidden></div>
         <div class="logo-box" id="logo-box" onclick="G('logo-file').click()">
-          <img id="logo-img" src="images/logo.png?v=20261128-logo-header-v1" alt="תעשיידע" style="display:block"><span class="ltxt" id="logo-txt" style="display:none">לוגו</span>
+          <img id="logo-img" src="../TAASIYEDA.png?v=20261128-taasi-v1" alt="תעשיידע" style="display:block"><span class="ltxt" id="logo-txt" style="display:none">לוגו</span>
           <input type="file" id="logo-file" accept="image/*" style="display:none" onchange="loadLogo(this)">
         </div>
       </div>
@@ -701,8 +702,8 @@ async function applyDraft(draft){
     restoreImage(draft.images?.two,'img-2','img-2-ph');
     const logo=G('logo-img');
     if(logo){
-      if(draft.images?.logo){logo.src=draft.images.logo;logo.style.display='block';G('logo-txt').style.display='none'}
-      else{logo.src='images/logo.png?v=20261128-logo-header-v1';logo.style.display='block';G('logo-txt').style.display='none'}
+      // Official fixed Taasiyeda mark — always refresh, including previously saved posters.
+      logo.src=TAASIYEDA_LOGO;logo.style.display='block';G('logo-txt').style.display='none'
     }
     const schoolSrc=draft.images?.schoolLogo||'';
     const schoolImg=G('school-logo-img'),schoolBox=G('school-logo-box');
@@ -981,6 +982,7 @@ function renderLimitList(){
   });
 }
 
+const TAASIYEDA_LOGO='../TAASIYEDA.png?v=20261128-taasi-v1';
 const LOGO_HEADER={height:72,taasi:52,schoolMaxH:52,schoolMaxW:96,padRight:14,padLeft:34,padY:10,gap:10,divider:1,maxWidth:220,diag:34,curve:16};
 let logoHeaderStrokeManual=false;
 function logoHeaderSettings(){
@@ -1171,7 +1173,7 @@ function clearPoster(){
   qs('input[type=text], textarea').forEach(el=>{if(el.id!=='poster-students')el.value=''});
   G('poster-students').value='';
   qs('#poster img').forEach(img=>{
-    if(img.id==='logo-img'){img.src='images/logo.png?v=20261128-logo-header-v1';img.style.display='block';return}
+    if(img.id==='logo-img'){img.src=TAASIYEDA_LOGO;img.style.display='block';return}
     if(img.id==='school-logo-img'){img.removeAttribute('src');G('school-logo-box').hidden=true;return}
     img.removeAttribute('src');img.classList.remove('show');
   });

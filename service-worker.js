@@ -1,4 +1,4 @@
-const CACHE_NAME = 'premium-static-v49';
+const CACHE_NAME = 'premium-static-v50';
 const BASE = new URL(self.registration.scope).pathname;
 
 const CORE_ASSETS = [
@@ -55,6 +55,7 @@ const CORE_ASSETS = [
 
   // Root images
   BASE + 'images/logo.png',
+  BASE + 'TAASIYEDA.png',
   BASE + 'images/bg.png',
   BASE + 'images/marvell-bg.png',
 
