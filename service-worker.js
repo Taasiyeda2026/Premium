@@ -1,4 +1,4 @@
-const CACHE_NAME = 'premium-static-v48';
+const CACHE_NAME = 'premium-static-v49';
 const BASE = new URL(self.registration.scope).pathname;
 
 const CORE_ASSETS = [
@@ -37,6 +37,7 @@ const CORE_ASSETS = [
   BASE + 'premium web/newsletter8.html',
   BASE + 'premium web/newsletter9.html',
   BASE + 'premium web/newsletter10.html',
+  BASE + 'premium web/posterpremium.html',
   BASE + 'premium web/newsletter11.html',
 
   // Icons
