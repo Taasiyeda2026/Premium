@@ -1,4 +1,4 @@
-const CACHE_NAME = 'premium-static-v48';
+const CACHE_NAME = 'premium-static-v49';
 const BASE = new URL(self.registration.scope).pathname;
 
 const CORE_ASSETS = [
@@ -37,6 +37,22 @@ const CORE_ASSETS = [
   BASE + 'premium web/newsletter8.html',
   BASE + 'premium web/newsletter9.html',
   BASE + 'premium web/newsletter10.html',
+  BASE + 'premium web/poster/index.html',
+  BASE + 'premium web/poster/poster.html',
+  BASE + 'premium web/poster/prompt.html',
+  BASE + 'premium web/poster/presentation.html',
+  BASE + 'premium web/poster/research.html',
+  BASE + 'premium web/poster/css/poster-access.css',
+  BASE + 'premium web/poster/css/research.css',
+  BASE + 'premium web/poster/js/poster-access.js',
+  BASE + 'premium web/poster/js/poster-cloud.js',
+  BASE + 'premium web/poster/js/poster-dashboard-login.js',
+  BASE + 'premium web/poster/js/poster-drafts.js',
+  BASE + 'premium web/poster/js/poster-language.js',
+  BASE + 'premium web/poster/js/research.js',
+  BASE + 'premium web/poster/js/research-data.js',
+  BASE + 'premium web/poster/backgrounds/catalog.js',
+  BASE + 'premium web/poster/images/logo-1.png',
   BASE + 'premium web/newsletter11.html',
 
   // Icons
