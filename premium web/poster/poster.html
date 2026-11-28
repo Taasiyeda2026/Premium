@@ -92,7 +92,7 @@ body.panel-open #wrap{padding-right:344px}
 .two-line-answer{line-height:1.38!important;white-space:pre-wrap}.numbered-answer{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:1px;color:var(--text);font-size:12px;line-height:1.28;overflow:hidden;padding-top:1px;margin-top:0}.numbered-answer .na-line{display:flex;align-items:flex-start;gap:5px;min-height:1.25em;margin:0}.numbered-answer b{font-weight:900;color:var(--title);flex:0 0 auto;line-height:1.28}.numbered-answer span{flex:1;white-space:pre-wrap;word-break:break-word;line-height:1.28}.numbered-answer.empty span{color:#b8c2cf}.split-sources{display:none!important}
 #c-research .bi,#c-requirements .bi,#c-use .bi{padding-top:5px;padding-bottom:4px;gap:2px}#c-research .numbered-answer,#c-requirements .numbered-answer,#c-use .numbered-answer{flex:0 0 auto;gap:0;padding-top:0}#c-research .na-line,#c-requirements .na-line,#c-use .na-line{min-height:0;line-height:1.22}#c-research .na-line b,#c-requirements .na-line b,#c-use .na-line b,#c-research .na-line span,#c-requirements .na-line span,#c-use .na-line span{line-height:1.22}
 #c-slogan .bi{padding:6px 10px;gap:4px}.space-footer-text{font-size:15px;font-weight:800;text-align:center;line-height:1.35;color:var(--text)}
-.flow-arrow{position:absolute;width:28px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:4;filter:drop-shadow(0 0 3px rgba(139,174,191,.4)) drop-shadow(0 0 7px rgba(124,154,174,.18))}.flow-arrow .shaft{width:7px;flex:1;background:linear-gradient(180deg,#8baebf 0%,#8ef7ff 42%,#7c9aae 100%);border-radius:999px;box-shadow:0 0 3px rgba(139,174,191,.28)}.flow-arrow .head{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:14px solid #8baebf;margin-top:-1px}
+.flow-arrow{position:absolute;width:28px;display:flex;flex-direction:column;align-items:center;pointer-events:none;z-index:4;filter:drop-shadow(0 0 1.5px rgba(139,174,191,.22)) drop-shadow(0 0 3px rgba(124,154,174,.08))}.flow-arrow .shaft{width:7px;flex:1;background:linear-gradient(180deg,#8baebf 0%,#8ef7ff 42%,#7c9aae 100%);border-radius:999px;box-shadow:0 0 1.5px rgba(139,174,191,.18)}.flow-arrow .head{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:14px solid #8baebf;margin-top:-1px}
 #p-names{position:absolute;left:190px;right:190px;top:178px;height:34px;z-index:2;display:flex;align-items:center;justify-content:center;border:1px solid rgba(139,174,191,.6);border-radius:10px;background:rgba(9,21,48,.52);box-shadow:0 0 12px rgba(139,174,191,.16),0 0 20px rgba(124,154,174,.08);padding:3px 8px;box-sizing:border-box;backdrop-filter:blur(8px)}
 #poster-students{border:none;outline:none;text-align:center;align-content:center;font-size:11px;color:#eefbff;background:transparent;width:100%;height:100%;resize:none;overflow:hidden;line-height:1.3;padding:0;font-family:Heebo,Arial,sans-serif}
 
@@ -106,8 +106,8 @@ body.panel-open #wrap{padding-right:344px}
 /* PRINT */
 @media print{body:not(.research-active){page:poster}@page poster{size:A4 portrait;margin:0}html,body{width:210mm!important;height:297mm!important;overflow:hidden!important}body{background:none!important;min-height:0!important;height:297mm!important}#toolbar,#sp,.counter,.ichg,.logo-box:after{display:none!important}#wrap{margin:0!important;padding:0!important;background:none!important;min-height:0!important;height:297mm!important;width:210mm!important}#poster{width:210mm!important;height:297mm!important;zoom:1!important;transform:none!important;box-shadow:none!important;outline:none!important;page-break-inside:avoid;break-inside:avoid;overflow:hidden!important;max-height:297mm}#poster-project,.bar-mf input,.box textarea,.box input{border-bottom:none!important}-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
-/* תיקוני פריסה וריווח: טקסט כותרתי בתיבות ייעודיות + ריווח מאוזן */
-.bi{padding:6px 10px;gap:5px}.bq{line-height:1.22}.box textarea,.box input[type=text]{line-height:1.46;padding-top:2px}.numbered-answer{gap:3px;line-height:1.38;padding-top:2px}.numbered-answer .na-line{min-height:1.38em;line-height:1.38}.numbered-answer b,.numbered-answer span{line-height:1.38}#c-research .bi,#c-findings .bi,#c-requirements .bi,#c-use .bi{padding-top:6px;padding-bottom:5px;gap:3px}#c-research .numbered-answer,#c-findings .numbered-answer,#c-requirements .numbered-answer,#c-use .numbered-answer{gap:2px;padding-top:1px}#c-research .na-line,#c-findings .na-line,#c-requirements .na-line,#c-use .na-line{min-height:1.28em;line-height:1.28}#c-research .na-line b,#c-findings .na-line b,#c-requirements .na-line b,#c-use .na-line b,#c-research .na-line span,#c-findings .na-line span,#c-requirements .na-line span,#c-use .na-line span{line-height:1.28}#c-use .bi{padding-top:7px;padding-bottom:7px;gap:5px}#c-use .numbered-answer{gap:3px;padding-top:1px;justify-content:flex-start}#c-use .na-line{line-height:1.24;min-height:1.24em}#c-use .na-line b,#c-use .na-line span{line-height:1.24}#c-question .bi,#c-solution .bi{padding:6px 10px;gap:4px}#c-question textarea,#c-solution textarea{line-height:1.42!important}
+/* תיקוני פריסה וריווח Premium: יישור עמודות + line-height ~+10% + גובה תיבות ~+6% */
+.bi{padding:6px 10px;gap:6px}.bq{line-height:1.30}.box textarea,.box input[type=text]{line-height:1.47;padding-top:2px}.numbered-answer{gap:3px;line-height:1.41;padding-top:2px}.numbered-answer .na-line{min-height:1.41em;line-height:1.41}.numbered-answer b,.numbered-answer span{line-height:1.41}#c-research .bi,#c-findings .bi,#c-requirements .bi,#c-use .bi{padding-top:6px;padding-bottom:5px;gap:4px}#c-research .numbered-answer,#c-findings .numbered-answer,#c-requirements .numbered-answer,#c-use .numbered-answer{gap:2px;padding-top:1px}#c-research .na-line,#c-findings .na-line,#c-requirements .na-line,#c-use .na-line{min-height:1.35em;line-height:1.35}#c-research .na-line b,#c-findings .na-line b,#c-requirements .na-line b,#c-use .na-line b,#c-research .na-line span,#c-findings .na-line span,#c-requirements .na-line span,#c-use .na-line span{line-height:1.35}#c-use .bi{padding-top:5px;padding-bottom:5px;gap:4px}#c-use .numbered-answer{gap:3px;padding-top:1px;justify-content:flex-start}#c-use .na-line{line-height:1.30;min-height:1.30em}#c-use .na-line b,#c-use .na-line span{line-height:1.30}#c-question .bi,#c-solution .bi{padding:6px 10px;gap:5px}#c-question textarea,#c-solution textarea{line-height:1.47!important}
 
 /* Neutral class/school/students colors - detached from color pickers */
 #p-bar,#p-names{border:1px solid rgba(139,174,191,.6)!important}#p-bar .bar-div{background:linear-gradient(180deg,rgba(139,174,191,.15),rgba(139,174,191,.95),rgba(124,154,174,.75))!important}#p-bar label,#p-bar input,#poster-students{color:#eefbff!important}
@@ -241,14 +241,14 @@ body.panel-open #wrap{padding-right:344px}
 #poster .box textarea,#poster .box input[type=text],#poster .numbered-answer{font-size:12px!important;font-weight:300!important}
 #poster .numbered-answer b{font-weight:500!important}
 #poster #c-feedback .bq,#poster #c-improvement .bq,#poster #c-value .bq{font-size:13px!important;font-weight:700!important}
-#poster #c-feedback textarea,#poster #c-improvement textarea,#poster #c-value textarea{font-size:11px!important;font-weight:400!important;text-align:center;line-height:1.2;padding:0}
-#process-surface{position:absolute;left:74.625px;top:770px;width:267.75px;height:266px;border:0;border-radius:12px;background:var(--box-bg);z-index:1;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#poster #c-feedback textarea,#poster #c-improvement textarea,#poster #c-value textarea{font-size:11px!important;font-weight:400!important;text-align:center;line-height:1.28;padding:0}
+#process-surface{position:absolute;left:74.625px;top:770px;width:267.75px;height:300px;border:0;border-radius:12px;background:var(--box-bg);z-index:1;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* top/height for process-surface and content boxes are assigned by reflowPosterBody() */
 #poster :is(#c-feedback,#c-improvement,#c-value) .bi{padding:3px 8px;gap:2px;justify-content:center;align-items:stretch}
 #poster :is(#c-feedback,#c-improvement,#c-value) .bq{justify-content:center;text-align:center;flex:0 0 auto}
 #poster :is(#c-feedback,#c-improvement,#c-value) .bq span:first-child{white-space:normal;overflow:visible;text-overflow:clip}
 #poster :is(#c-feedback,#c-improvement,#c-value) .counter{display:none}
-#poster :is(#c-feedback,#c-improvement,#c-value) textarea{flex:0 1 auto;height:auto;min-height:1.35em;max-height:100%;field-sizing:content;overflow:hidden}
+#poster :is(#c-feedback,#c-improvement,#c-value) textarea{flex:1 1 auto;height:auto;min-height:1.35em;max-height:100%;overflow:hidden}
 #poster #solution-description-heading{font-size:13px!important;font-weight:400!important}
 #poster #solution-description-heading *{font-weight:400!important}
 #poster #solution-description-heading,#poster #solution-description-heading *{color:var(--description-color,#d7ebff)!important}
@@ -258,8 +258,8 @@ body.panel-open #wrap{padding-right:344px}
 #poster #slogan-output{font-size:15px!important}
 </style>
 <style id="poster-arrow-color-style">
-#poster .flow-arrow{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--arrow-color,#8baebf) 65%,transparent))}
-#poster .flow-arrow .shaft{background:var(--arrow-color,#8baebf);box-shadow:0 0 5px color-mix(in srgb,var(--arrow-color,#8baebf) 60%,transparent)}
+#poster .flow-arrow{filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--arrow-color,#8baebf) 28%,transparent))}
+#poster .flow-arrow .shaft{background:var(--arrow-color,#8baebf);box-shadow:0 0 1.5px color-mix(in srgb,var(--arrow-color,#8baebf) 22%,transparent)}
 #poster .flow-arrow .head{border-top-color:var(--arrow-color,#8baebf)}
 </style>
 <style id="poster-content-glow">
@@ -654,9 +654,9 @@ async function offerRestoreDraft() {
 function wireAutosave(){document.addEventListener('input',e=>{if(e.target?.matches?.('#wrap input,#wrap textarea,#sp input,#sp textarea,#sp select'))scheduleAutosave()},true);document.addEventListener('change',e=>{if(e.target?.matches?.('#wrap input,#wrap textarea,#sp input,#sp textarea,#sp select'))scheduleAutosave()},true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveDraft()})}
 function fitPreview(){if(window.matchMedia?.('print')?.matches)return;const poster=G('poster');if(!poster)return;const narrow=window.innerWidth<=720;const panel=document.body.classList.contains('panel-open')&&!narrow;const reserved=panel?380:40;const available=Math.max(260,window.innerWidth-reserved);const scale=Math.max(.33,Math.min(1,available/824));poster.style.zoom=String(scale);fitSolutionDescription();fitSlogan();refreshContentGlows()}
 async function producePdf(){if(!(await backgroundReady)){alert(BG_ARABIC()?'تعذّر تحميل الخلفية للطباعة.':'הרקע לא נטען. נסו שוב לפני ההדפסה.');return}try{await window.refreshSchoolLogo?.()}catch{alert(BG_ARABIC()?'تعذّر تحميل شعار المدرسة. حاولوا مجددًا.':'לא ניתן לטעון את לוגו בית הספר. נסו שוב.');return}await window.posterEditor.flush();if(cloudEditor&&!cloudEditor.readOnly&&draftDirty){alert(BG_ARABIC()?'تعذّر حفظ التغييرات.':'השינויים טרם נשמרו. נסו שוב.');return}if(document.fonts){await document.fonts.ready;fitSolutionDescription();fitSlogan();}refreshContentGlows();printTitleBackup=document.title;const project=(G('poster-project')?.value||'').trim();document.title=project?`${project} - Premium`:'Premium | פוסטר חקר';window.print()}
-const LAYOUT={'c-problem':{left:407,top:277,width:357,height:80},'c-target':{left:407,top:370,width:357,height:80},'c-question':{left:407,top:463,width:357,height:80},'img-pair':{left:407,top:561,width:357,height:170},'c-research':{left:407,top:755,width:357,height:86},'c-findings':{left:407,top:849,width:357,height:88},'c-requirements':{left:407,top:944,width:357,height:92},'c-solution':{left:30,top:277,width:357,height:85},'main-image-box':{left:84,top:384,width:250,height:250},'c-use':{left:30,top:656,width:357,height:95},'c-feedback':{left:74.625,top:778,width:267.75,height:66},'c-improvement':{left:74.625,top:870,width:267.75,height:66},'c-value':{left:74.625,top:962,width:267.75,height:66},'c-slogan':{left:30,top:1054,width:734,height:56}};
-function positionFlowArrows(){[['c-feedback','c-improvement','arrow-feedback-improvement'],['c-improvement','c-value','arrow-improvement-value']].forEach(([fromId,toId,arrowId])=>{const from=G(fromId),to=G(toId),arrow=G(arrowId);if(!from||!to||!arrow)return;const arrowWidth=28,left=from.offsetLeft+(from.offsetWidth/2)-(arrowWidth/2),gap=2,top=from.offsetTop+from.offsetHeight+gap,end=to.offsetTop-gap,height=Math.max(14,end-top);Object.assign(arrow.style,{left:left+'px',top:top+'px',height:height+'px'})})}
-function applyLayout(){Object.entries(LAYOUT).forEach(([id,p])=>{const el=G(id);if(!el)return;Object.assign(el.style,{left:p.left+'px',top:p.top+'px',width:p.width+'px',height:p.height+'px'})});const fb=LAYOUT['c-feedback'];Object.assign(G('process-surface').style,{left:fb.left+'px',top:'770px',width:fb.width+'px',height:'266px'});imageSlots['main-image-box']={...LAYOUT['main-image-box']};imageSlots['img-pair']={...LAYOUT['img-pair']};if(G('poster')?.offsetWidth)layoutPosterHeader();else{updatePosterImageLayout();positionFlowArrows()}}function togglePanel(){document.body.classList.toggle('panel-open');setTimeout(fitPreview,230)}function openTab(name){document.body.classList.add('panel-open');setTimeout(fitPreview,230);qs('.sptab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));qs('.tp').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));if(name==='content')renderFillPanel()}
+const LAYOUT={'c-problem':{left:407,top:277,width:357,height:86},'c-target':{left:407,top:370,width:357,height:86},'c-question':{left:407,top:463,width:357,height:92},'img-pair':{left:407,top:561,width:357,height:170},'c-research':{left:407,top:755,width:357,height:91},'c-findings':{left:407,top:849,width:357,height:93},'c-requirements':{left:407,top:944,width:357,height:98},'c-solution':{left:30,top:277,width:357,height:92},'main-image-box':{left:84,top:384,width:250,height:250},'c-use':{left:30,top:656,width:357,height:120},'c-feedback':{left:74.625,top:778,width:267.75,height:84},'c-improvement':{left:74.625,top:870,width:267.75,height:84},'c-value':{left:74.625,top:962,width:267.75,height:84},'c-slogan':{left:30,top:1054,width:734,height:56}};
+function positionFlowArrows(){[['c-feedback','c-improvement','arrow-feedback-improvement'],['c-improvement','c-value','arrow-improvement-value']].forEach(([fromId,toId,arrowId])=>{const from=G(fromId),to=G(toId),arrow=G(arrowId);if(!from||!to||!arrow)return;const arrowWidth=28,left=from.offsetLeft+(from.offsetWidth/2)-(arrowWidth/2),gap=Math.max(1,Math.floor((to.offsetTop-(from.offsetTop+from.offsetHeight)-14)/2)),top=from.offsetTop+from.offsetHeight+gap,end=to.offsetTop-gap,height=Math.max(14,end-top);Object.assign(arrow.style,{left:left+'px',top:top+'px',height:height+'px'})})}
+function applyLayout(){Object.entries(LAYOUT).forEach(([id,p])=>{const el=G(id);if(!el)return;Object.assign(el.style,{left:p.left+'px',top:p.top+'px',width:p.width+'px',height:p.height+'px'})});const fb=LAYOUT['c-feedback'];Object.assign(G('process-surface').style,{left:fb.left+'px',top:'770px',width:fb.width+'px',height:'300px'});imageSlots['main-image-box']={...LAYOUT['main-image-box']};imageSlots['img-pair']={...LAYOUT['img-pair']};if(G('poster')?.offsetWidth)layoutPosterHeader();else{updatePosterImageLayout();positionFlowArrows()}}function togglePanel(){document.body.classList.toggle('panel-open');setTimeout(fitPreview,230)}function openTab(name){document.body.classList.add('panel-open');setTimeout(fitPreview,230);qs('.sptab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));qs('.tp').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));if(name==='content')renderFillPanel()}
 const FILL_FIELDS=[{"id":"poster-project","label":"שם המיזם","kind":"input"},{"id":"solution-type","label":"סוג המוצר","kind":"select"},{"id":"short-desc","label":"תיאור קצר של המיזם","rows":2},{"id":"poster-class","label":"כיתה","kind":"input"},{"id":"poster-school","label":"בית הספר","kind":"input"},{"id":"problem","label":"מה הבעיה שזיהינו?","rows":2},{"id":"target","label":"קהל יעד — על מי הבעיה משפיעה?","rows":2},{"id":"question","label":"מה שאלת החקר שלנו?","rows":3},{"id":"research1","label":"איזה חקר ביצענו? 1","rows":2,"combine":"research"},{"id":"research2","label":"איזה חקר ביצענו? 2","rows":2,"combine":"research"},{"id":"findings","label":"מה גילינו בעקבות החקר?","rows":3},{"id":"requirements1","label":"מה חשוב שהפתרון יכלול? 1","rows":2,"combine":"requirements"},{"id":"requirements2","label":"מה חשוב שהפתרון יכלול? 2","rows":2,"combine":"requirements"},{"id":"solution","label":"מהו הפתרון שפיתחנו?","rows":3},{"id":"use1","label":"איך משתמשים? 1","rows":2,"combine":"use"},{"id":"use2","label":"איך משתמשים? 2","rows":2,"combine":"use"},{"id":"use3","label":"איך משתמשים? 3","rows":2,"combine":"use"},{"id":"feedback","label":"איזה משוב קיבלנו?","rows":2},{"id":"improvement","label":"מה שיפרנו בעקבות המשוב?","rows":2},{"id":"value","label":"מה הערך המרכזי של הפתרון?","rows":2},{"id":"slogan","label":"סלוגן לפוסטר","rows":2}];
 function panelCounterText(src){const max=parseInt(src?.dataset?.max||src?.getAttribute?.('maxlength')||0,10);if(!max)return editorText('חופשי');return `${(src.value||'').length}/${max}`}function updatePanelCounter(id){const src=G(id),c=G('panel-counter-'+id);if(!src||!c)return;const max=parseInt(src.dataset.max||src.getAttribute('maxlength')||0,10);c.textContent=panelCounterText(src);c.classList.toggle('full',!!max&&(src.value||'').length>=max);c.classList.toggle('good',!!max&&(src.value||'').length>0&&(src.value||'').length<max)}
 const COMBINED_FIELDS={research:{ids:['research1','research2'],outs:['research1-out','research2-out'],placeholders:['חקר 1','חקר 2'],max:120},requirements:{ids:['requirements1','requirements2'],outs:['requirements1-out','requirements2-out'],placeholders:['דרישה 1','דרישה 2'],max:110},use:{ids:['use1','use2','use3'],outs:['use1-out','use2-out','use3-out'],placeholders:['שלב 1','שלב 2','שלב 3'],max:165}};
@@ -687,15 +687,8 @@ function placeColumn(boxes,top,bottom){
  const free=Math.max(0,end-start-sum),base=Math.floor(free/nGaps);
  let rem=free-base*nGaps;
  const gaps=Array(nGaps).fill(base);
- // Keep the first two gaps identical (first three boxes), dump leftover into later gaps.
- for(let i=2;i<nGaps&&rem>0;i++,rem--) gaps[i]++;
- if(rem>0){
-  const bump=Math.floor(rem/nGaps);
-  for(let i=0;i<nGaps;i++) gaps[i]+=bump;
-  rem-=bump*nGaps;
-  for(let i=nGaps-1;i>=2&&rem>0;i--,rem--) gaps[i]++;
-  if(rem>0&&nGaps){gaps[nGaps-1]+=rem;rem=0}
- }
+ // Uniform vertical gaps: remainder of at most 1px per early gap.
+ for(let i=0;i<nGaps&&rem>0;i++,rem--) gaps[i]++;
  let y=start;const placed=[];
  for(let i=0;i<n;i++){
   placed.push({...boxes[i],top:y});
@@ -707,7 +700,7 @@ function placeColumn(boxes,top,bottom){
  // then two balanced columns. Existing image nodes and saved IDs stay intact.
 function reflowAppPoster(contentTop,contentBottom){
  const left=LAYOUT['c-solution'],right=LAYOUT['c-problem'],bottom=Math.round(contentBottom),start=Math.round(contentTop);
- const gap=12,row1=85,row2=95,processH=266,researchH=86;
+ const gap=12,row1=92,row2=120,processH=300,researchH=91;
  const lowerH=processH+gap+researchH;
  const imageTop=start+row1+gap+row2+gap;
  const lowerTop=bottom-lowerH;
@@ -724,11 +717,22 @@ function reflowAppPoster(contentTop,contentBottom){
  place('c-target',right.left,start+row1+gap,right.width,row2);
  imageSlots['main-image-box']={left:left.left+screenGap,top:screenTop,width:imageW,height:imageH};
  imageSlots['img-pair']={left:left.left+2*screenGap+imageW,top:screenTop,width:2*imageW+screenGap,height:imageH};
- const fb=LAYOUT['c-feedback'],inset=8,boxH=66,between=(processH-2*inset-3*boxH)/2;
+ const fb=LAYOUT['c-feedback'],inset=8,boxH=84,between=(processH-2*inset-3*boxH)/2;
  place('process-surface',fb.left,lowerTop,fb.width,processH);
  ['c-feedback','c-improvement','c-value'].forEach((id,i)=>place(id,fb.left,lowerTop+inset+i*(boxH+between),fb.width,boxH));
  place('c-research',left.left,bottom-researchH,left.width,researchH);
- const lowerRight=placeColumn(['c-question','c-findings','c-requirements'].map(id=>({id,h:LAYOUT[id].height})),lowerTop,bottom);
+ // Grow the three right boxes so their gaps match the left process→research gap.
+ const lowerRightIds=['c-question','c-findings','c-requirements'];
+ const lowerRightBase=lowerRightIds.map(id=>({id,h:LAYOUT[id].height}));
+ const lowerSpan=bottom-lowerTop, baseSum=lowerRightBase.reduce((s,b)=>s+b.h,0);
+ const targetGap=gap, growTotal=Math.max(0,lowerSpan-baseSum-2*targetGap);
+ let growRem=growTotal;
+ const lowerRightBoxes=lowerRightBase.map((b,i)=>{
+  const extra=Math.floor(growTotal/3)+(i<growTotal%3?1:0);
+  growRem-=extra;
+  return {...b,h:b.h+extra};
+ });
+ const lowerRight=placeColumn(lowerRightBoxes,lowerTop,bottom);
  lowerRight.placed.forEach(item=>place(item.id,right.left,item.top,right.width,item.h));
  const slogan=LAYOUT['c-slogan'];place('c-slogan',slogan.left,slogan.top,slogan.width,slogan.height);
  updatePosterImageLayout();
@@ -738,12 +742,12 @@ function reflowPosterBody(contentTop,contentBottom){
  if(G('solution-type').value==='app'){reflowAppPoster(contentTop,contentBottom);return;}
  const col=LAYOUT['c-solution'],extra=Math.max(0,(contentBottom-contentTop)-(contentBottom-Math.min(LAYOUT['c-problem'].top,LAYOUT['c-solution'].top)));
  const mainBase=LAYOUT['main-image-box'].height,pairBase=LAYOUT['img-pair'].height;
- const mainGrow=Math.min(mainBase*.18,extra*.45),pairGrow=Math.min(pairBase*.18,extra*.4);
+ const mainGrow=Math.min(mainBase*.12,extra*.35),pairGrow=Math.min(pairBase*.18,extra*.4);
  const web=G('solution-type').value==='web';
- const mainSize=web?Math.min(156,Math.max(100,Math.round((contentBottom-contentTop)-85-95-86-266-32))):mainBase+mainGrow;
- const pairH=web?Math.min(180,Math.round(156+extra*.25)):pairBase+pairGrow,processBoxH=66;
+ const mainSize=web?Math.min(156,Math.max(100,Math.round((contentBottom-contentTop)-92-120-91-300-32))):mainBase+mainGrow;
+ const pairH=web?Math.min(180,Math.round(156+extra*.25)):pairBase+pairGrow,processBoxH=84;
  // Keep a stable process-unit footprint; remaining slack balances the gaps above it.
- const processH=266;
+ const processH=300;
  const right=placeColumn([
   {id:'c-problem',h:LAYOUT['c-problem'].height},
   {id:'c-target',h:LAYOUT['c-target'].height},
