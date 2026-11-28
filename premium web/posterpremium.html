@@ -63,9 +63,57 @@ body.panel-open #wrap{padding-right:344px}
 
 /* HEADER */
 #p-hdr{position:absolute;left:30px;right:30px;top:16px;height:56px;z-index:2;display:flex;align-items:center;justify-content:center;isolation:isolate}
-.logo-area{position:absolute;right:0;top:0;display:flex;align-items:flex-start;gap:8px}
-.logo-box{width:62px;height:62px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:9px;color:#8796aa;overflow:visible;border:none;background:transparent}
+.logo-box{width:52px;height:52px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:9px;color:#8796aa;overflow:visible;border:none;background:transparent}
 .logo-box img{width:100%;height:100%;object-fit:contain;display:none}.logo-box .ltxt{font-size:8px;font-weight:900;color:#8796aa;text-align:center}.logo-box:hover::after{content:'לוגו';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:rgba(45,74,138,.9);color:#fff;font-size:8px;padding:1px 5px;border-radius:4px;white-space:nowrap}
+/* Independent tech logo header plate (physical top-right) */
+#poster .logo-area{
+  position:absolute;top:8px;right:8px;left:auto;
+  height:72px;width:auto;max-width:220px;min-width:76px;
+  display:block;z-index:5;pointer-events:none;
+  --logo-header-fill:#f3f6fa;--logo-header-stroke:var(--border,#b0c4d8);--logo-header-opacity:.92;
+}
+#poster .logo-area .logo-header-svg{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 4px 8px rgba(8,18,40,.18));
+  opacity:var(--logo-header-opacity);pointer-events:none;
+}
+#poster .logo-area.is-frame-off .logo-header-svg,
+#poster .logo-area.is-ornament-off .logo-header-ornament{display:none}
+#poster .logo-area .logo-header-ornament{
+  position:absolute;top:10px;left:-18px;width:22px;height:52px;overflow:visible;pointer-events:none;
+  opacity:calc(var(--logo-header-opacity) * .9);
+}
+#poster .logo-area .logo-header-inner{
+  position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:flex-end;
+  gap:10px;padding:10px 14px 10px 30px;box-sizing:border-box;pointer-events:auto;
+}
+#poster .logo-area .logo-header-divider{
+  width:1px;align-self:stretch;margin:6px 0;flex:0 0 1px;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--logo-header-stroke) 55%,#8a97a8),transparent);
+}
+#poster .logo-area #logo-box,
+#poster .logo-area #school-logo-box{
+  position:relative;left:auto;right:auto;top:auto;width:52px;height:52px;flex:0 0 auto;
+  cursor:pointer;overflow:visible;border:none;background:transparent;visibility:visible!important;
+}
+#poster .logo-area #school-logo-box{max-width:96px;cursor:default}
+#poster .logo-area #logo-box img,
+#poster .logo-area #school-logo-img{
+  width:100%;height:100%;object-fit:contain;object-position:center;
+}
+#poster .logo-area #school-logo-img{display:block}
+#poster .logo-area #logo-box::before,
+#poster .logo-area #school-logo-box::before{display:none!important}
+#poster .logo-area.is-frame-on #logo-box::before,
+#poster .logo-area.is-frame-on #school-logo-box::before{content:none!important;opacity:0!important}
+#poster #school-logo-box{isolation:isolate}
+#poster #school-logo-img{position:relative;z-index:2}
+#poster #school-logo-box::before{
+  content:'';position:absolute;left:50%;top:50%;width:86px;height:86px;transform:translate(-50%,-50%);
+  border-radius:999px;pointer-events:none;z-index:1;opacity:0;filter:blur(10px);
+}
+#poster #school-logo-box.glow-light::before{background:rgba(255,255,255,.82);opacity:1}
+#poster #school-logo-box.glow-dark::before{background:rgba(0,0,0,.45);opacity:1}
 #poster-project{font-weight:900;font-size:36px;color:var(--title);background:transparent;border:none;outline:none;width:620px;text-align:center;text-decoration:underline;text-underline-offset:4px;line-height:1.1}
 #poster-project::placeholder{font-weight:400;font-size:20px;color:#99a8b8;text-decoration:none}
 #project-counter{position:absolute;left:10px;top:7px}
@@ -283,6 +331,7 @@ body.digital-mode .flow-next-arrow{font-size:15px}
   #wrap{margin:0!important;padding:0!important;background:none!important;min-height:0!important;height:297mm!important;width:210mm!important}
   #poster{width:210mm!important;height:297mm!important;zoom:1!important;transform:none!important;box-shadow:none!important;outline:none!important;page-break-inside:avoid;break-inside:avoid;overflow:hidden!important;max-height:297mm}
   #poster-project,.bar-mf input,.box textarea,.box input{border-bottom:none!important}
+  #poster .logo-area .logo-header-svg{filter:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   -webkit-print-color-adjust:exact;print-color-adjust:exact
 }
 
@@ -382,6 +431,13 @@ body.digital-mode .flow-next-arrow{font-size:15px}
       <div class="fg"><label>שקיפות תיבות</label><div style="display:flex;align-items:center;gap:6px"><input type="range" id="box-opacity" min="35" max="100" step="5" value="96" style="cursor:pointer;flex:1"><div id="box-op-v" class="fsz-val">96%</div></div></div>
       <div class="fg"><label>טשטוש מאחורי הכותרת</label><div class="glow-controls"><button class="pb sec" id="title-glow-none" onclick="setGlow('title','none')">ללא</button><button class="pb" id="title-glow-light" onclick="setGlow('title','light')">לבן</button><button class="pb" id="title-glow-dark" onclick="setGlow('title','dark')">שחור</button></div></div>
       <div class="fg"><label>טשטוש מאחורי הלוגו</label><div class="glow-controls"><button class="pb sec" id="logo-glow-none" onclick="setGlow('logo','none')">ללא</button><button class="pb" id="logo-glow-light" onclick="setGlow('logo','light')">לבן</button><button class="pb" id="logo-glow-dark" onclick="setGlow('logo','dark')">שחור</button></div></div>
+      <div class="st" style="margin-top:10px">עיצוב אזור הלוגואים</div>
+      <div class="fg"><label for="logo-frame-show">הצגת המסגרת</label><select id="logo-frame-show"><option value="on" selected>עם</option><option value="off">ללא</option></select></div>
+      <div class="fg-c"><label for="logo-frame-color">צבע המסגרת</label><input type="color" id="logo-frame-color" value="#f3f6fa"></div>
+      <div class="fg-c"><label for="logo-frame-stroke">צבע קו המתאר</label><input type="color" id="logo-frame-stroke" value="#b0c4d8"></div>
+      <div class="fg"><label>שקיפות המסגרת</label><div style="display:flex;align-items:center;gap:6px"><input type="range" id="logo-frame-opacity" min="30" max="100" step="1" value="92" style="cursor:pointer;flex:1"><div id="logo-frame-op-v" class="fsz-val">92%</div></div></div>
+      <div class="fg"><label for="logo-frame-ornament">העיטור הטכנולוגי</label><select id="logo-frame-ornament"><option value="on" selected>עם</option><option value="off">ללא</option></select></div>
+      <p class="pn">כשהמסגרת מוצגת, טשטוש מאחורי הלוגו כבוי אוטומטית כדי למנוע עומס חזותי.</p>
       <div class="fg"><label>טשטוש מאחורי תיאור המיזם</label><div class="glow-controls"><button class="pb sec" id="desc-glow-none" onclick="setGlow('desc','none')">ללא</button><button class="pb" id="desc-glow-light" onclick="setGlow('desc','light')">לבן</button><button class="pb" id="desc-glow-dark" onclick="setGlow('desc','dark')">שחור</button></div></div>
       <div class="fsz-row"><label>גודל כותרת ראשית</label><div class="fsz-ctrl"><button class="pb" onclick="chSz('h',-1)">−</button><div id="h-v" class="fsz-val">36</div><button class="pb" onclick="chSz('h',1)">+</button></div></div>
       <div class="fsz-row"><label>גודל כותרות תיבות</label><div class="fsz-ctrl"><button class="pb" onclick="chSz('q',-1)">−</button><div id="q-v" class="fsz-val">13.5</div><button class="pb" onclick="chSz('q',1)">+</button></div></div>
@@ -407,13 +463,28 @@ body.digital-mode .flow-next-arrow{font-size:15px}
   <div id="poster">
     <div id="bg-layer"></div>
 
-    <div id="p-hdr">
-      <div class="logo-area">
+    <div class="logo-area is-frame-on" id="logo-header" dir="ltr">
+      <svg class="logo-header-svg" id="logo-header-svg" aria-hidden="true"></svg>
+      <svg class="logo-header-ornament" id="logo-header-ornament" viewBox="0 0 22 52" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M18 6h-7M11 6v8M11 14h-5M6 14v7M6 21h8M14 21v8M14 29h-6M8 29v10M8 39h5"/>
+          <circle cx="18" cy="6" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="6" cy="14" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="14" cy="21" r="1.3" fill="currentColor" stroke="none"/>
+          <circle cx="8" cy="39" r="1.3" fill="currentColor" stroke="none"/>
+        </g>
+      </svg>
+      <div class="logo-header-inner">
+        <div id="school-logo-box" hidden><img id="school-logo-img" alt=""></div>
+        <div class="logo-header-divider" id="logo-header-divider" hidden></div>
         <div class="logo-box" id="logo-box" onclick="G('logo-file').click()">
-          <img id="logo-img" alt=""><span class="ltxt" id="logo-txt">לוגו</span>
+          <img id="logo-img" src="images/logo.png?v=20261128-logo-header-v1" alt="תעשיידע" style="display:block"><span class="ltxt" id="logo-txt" style="display:none">לוגו</span>
           <input type="file" id="logo-file" accept="image/*" style="display:none" onchange="loadLogo(this)">
         </div>
       </div>
+    </div>
+
+    <div id="p-hdr">
       <input id="poster-project" class="limited" data-label="שם המיזם" data-max="40" maxlength="40" placeholder="שם המיזם" />
       <small id="project-counter" class="counter" data-for="poster-project">0/40</small>
     </div>
@@ -558,6 +629,7 @@ function collectDraft(){
   const values={};
   if(typeof FILL_FIELDS!=='undefined')FILL_FIELDS.forEach(f=>{const el=G(f.id);if(el)values[f.id]=el.value||''});
   if(G('poster-students'))values['poster-students']=G('poster-students').value||'';
+  const logoHeader=logoHeaderSettings();
   return {
     version:1,
     savedAt:Date.now(),
@@ -571,6 +643,7 @@ function collectDraft(){
       opacity:G('box-opacity')?.value||'96',
       sizes:{...SZ},
       glow:{...glowState},
+      logoHeader:{show:logoHeader.show,ornament:logoHeader.ornament,fill:logoHeader.fill,stroke:logoHeader.stroke,opacity:logoHeader.opacity,strokeManual:logoHeaderStrokeManual},
       bgImage:G('bg-layer')?.style.backgroundImage||'none',
       bgOpacity:G('bg-layer')?.style.opacity||'.18'
     },
@@ -578,7 +651,8 @@ function collectDraft(){
       main:G('img-main')?.getAttribute('src')||'',
       one:G('img-1')?.getAttribute('src')||'',
       two:G('img-2')?.getAttribute('src')||'',
-      logo:G('logo-img')?.getAttribute('src')||''
+      logo:G('logo-img')?.getAttribute('src')||'',
+      schoolLogo:G('school-logo-img')?.getAttribute('src')||''
     }
   };
 }
@@ -611,6 +685,13 @@ async function applyDraft(draft){
     if(G('q-v'))G('q-v').textContent=SZ.q;
     if(G('t-v'))G('t-v').textContent=SZ.t;
     if(typeof glowState!=='undefined')Object.assign(glowState,d.glow||{});
+    const lh=d.logoHeader||{};
+    if(G('logo-frame-show'))G('logo-frame-show').value=lh.show===false?'off':'on';
+    if(G('logo-frame-ornament'))G('logo-frame-ornament').value=lh.ornament===false?'off':'on';
+    if(G('logo-frame-color'))G('logo-frame-color').value=/^#[0-9a-f]{6}$/i.test(lh.fill||'')?lh.fill:'#f3f6fa';
+    logoHeaderStrokeManual=Boolean(lh.strokeManual);
+    if(G('logo-frame-stroke'))G('logo-frame-stroke').value=/^#[0-9a-f]{6}$/i.test(lh.stroke||'')?lh.stroke:(G('border-color')?.value||'#b0c4d8');
+    if(G('logo-frame-opacity'))G('logo-frame-opacity').value=String(clamp(Number(lh.opacity??92),30,100));
     if(G('bg-layer')){
       G('bg-layer').style.backgroundImage=d.bgImage||'none';
       G('bg-layer').style.opacity=d.bgOpacity||((d.bgImage&&d.bgImage!=='none')?'1':'.18');
@@ -621,7 +702,13 @@ async function applyDraft(draft){
     const logo=G('logo-img');
     if(logo){
       if(draft.images?.logo){logo.src=draft.images.logo;logo.style.display='block';G('logo-txt').style.display='none'}
-      else{logo.removeAttribute('src');logo.style.display='none';G('logo-txt').style.display='block'}
+      else{logo.src='images/logo.png?v=20261128-logo-header-v1';logo.style.display='block';G('logo-txt').style.display='none'}
+    }
+    const schoolSrc=draft.images?.schoolLogo||'';
+    const schoolImg=G('school-logo-img'),schoolBox=G('school-logo-box');
+    if(schoolImg&&schoolBox){
+      if(schoolSrc){schoolImg.src=schoolSrc;schoolBox.hidden=false}
+      else{schoolImg.removeAttribute('src');schoolBox.hidden=true}
     }
     syncNamesToPanel();
     updateAllCombinedFields();
@@ -630,6 +717,7 @@ async function applyDraft(draft){
     autoWidth(G('poster-class'));autoWidth(G('poster-school'));
     applyDesign();
     applyAllGlow();
+    layoutLogoHeader();
     currentMode=draft.mode==='digital'?'digital':'physical';
     applyLayout(currentMode);
     fitPreview();
@@ -893,6 +981,71 @@ function renderLimitList(){
   });
 }
 
+const LOGO_HEADER={height:72,taasi:52,schoolMaxH:52,schoolMaxW:96,padRight:14,padLeft:34,padY:10,gap:10,divider:1,maxWidth:220,diag:34,curve:16};
+let logoHeaderStrokeManual=false;
+function logoHeaderSettings(){
+  const show=(G('logo-frame-show')?.value||'on')!=='off';
+  const ornament=(G('logo-frame-ornament')?.value||'on')!=='off';
+  const fill=/^#[0-9a-f]{6}$/i.test(G('logo-frame-color')?.value||'')?G('logo-frame-color').value:'#f3f6fa';
+  const stroke=/^#[0-9a-f]{6}$/i.test(G('logo-frame-stroke')?.value||'')?G('logo-frame-stroke').value:(G('border-color')?.value||'#b0c4d8');
+  const opacity=clamp(parseInt(G('logo-frame-opacity')?.value||'92',10),30,100);
+  return {show,ornament,fill,stroke,opacity};
+}
+function updateLogoHeaderSvg(width,height){
+  const svg=G('logo-header-svg');if(!svg)return;
+  const cfg=logoHeaderSettings();
+  const w=Math.max(76,Math.round(width)),h=Math.round(height||LOGO_HEADER.height);
+  const diag=Math.min(LOGO_HEADER.diag,Math.round(w*0.28)),curve=Math.min(LOGO_HEADER.curve,Math.round(h*0.3));
+  const tipY=Math.round(h*0.62);
+  const fillPath=`M ${w} 0 L ${diag} 0 L 0 ${tipY} Q 0 ${h} ${curve} ${h} L ${w} ${h} Z`;
+  const strokePath=`M ${diag} 0 L 0 ${tipY} Q 0 ${h} ${curve} ${h} L ${w} ${h}`;
+  const gradId='logoHeaderGrad';
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.setAttribute('width',String(w));
+  svg.setAttribute('height',String(h));
+  svg.innerHTML=`<defs><linearGradient id="${gradId}" x1="0%" y1="0%" x2="88%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="${cfg.fill}"/><stop offset="100%" stop-color="#cfd6e0"/></linearGradient></defs><path d="${fillPath}" fill="url(#${gradId})"/><path d="${strokePath}" fill="none" stroke="${cfg.stroke}" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const ornament=G('logo-header-ornament');
+  if(ornament)ornament.style.color=cfg.stroke;
+}
+function layoutLogoHeader(){
+  const area=G('logo-header')||document.querySelector('#poster .logo-area');
+  const schoolBox=G('school-logo-box'),schoolImg=G('school-logo-img'),logoBox=G('logo-box'),divider=G('logo-header-divider');
+  if(!area||!logoBox)return;
+  const cfg=logoHeaderSettings();
+  const poster=G('poster');
+  const maxWidth=Math.min(LOGO_HEADER.maxWidth,Math.max(96,Math.round((poster?.offsetWidth||794)*0.38)));
+  area.style.maxWidth=maxWidth+'px';
+  area.classList.toggle('is-frame-on',cfg.show);
+  area.classList.toggle('is-frame-off',!cfg.show);
+  area.classList.toggle('is-ornament-off',!cfg.ornament);
+  area.style.setProperty('--logo-header-fill',cfg.fill);
+  area.style.setProperty('--logo-header-stroke',cfg.stroke);
+  area.style.setProperty('--logo-header-opacity',String(cfg.opacity/100));
+  if(G('logo-frame-op-v'))G('logo-frame-op-v').textContent=cfg.opacity+'%';
+  Object.assign(logoBox.style,{width:LOGO_HEADER.taasi+'px',height:LOGO_HEADER.taasi+'px',visibility:'visible'});
+  const hasSchool=Boolean(schoolBox&&!schoolBox.hidden&&schoolImg?.getAttribute('src'));
+  if(divider)divider.hidden=!hasSchool;
+  let schoolW=0,schoolH=0;
+  if(hasSchool){
+    const natW=schoolImg.naturalWidth||LOGO_HEADER.schoolMaxH,natH=schoolImg.naturalHeight||LOGO_HEADER.schoolMaxH;
+    const ratio=natW/Math.max(1,natH);
+    schoolH=LOGO_HEADER.schoolMaxH;
+    schoolW=Math.min(LOGO_HEADER.schoolMaxW,schoolH*ratio);
+    const chrome=LOGO_HEADER.padLeft+LOGO_HEADER.padRight+LOGO_HEADER.taasi+LOGO_HEADER.gap+LOGO_HEADER.divider+LOGO_HEADER.gap;
+    const allowed=Math.max(36,maxWidth-chrome);
+    if(schoolW>allowed){schoolW=allowed;schoolH=Math.min(LOGO_HEADER.schoolMaxH,schoolW/Math.max(ratio,0.01));}
+    Object.assign(schoolBox.style,{width:Math.round(schoolW)+'px',height:Math.round(schoolH)+'px',display:''});
+  }else if(schoolBox){
+    schoolBox.style.width='';schoolBox.style.height='';
+  }
+  const contentW=LOGO_HEADER.padLeft+LOGO_HEADER.padRight+LOGO_HEADER.taasi+(hasSchool?LOGO_HEADER.gap+LOGO_HEADER.divider+LOGO_HEADER.gap+Math.round(schoolW):0);
+  const width=Math.min(maxWidth,Math.max(76,contentW));
+  area.style.width=width+'px';
+  area.style.height=LOGO_HEADER.height+'px';
+  updateLogoHeaderSvg(width,LOGO_HEADER.height);
+}
+function layoutPosterHeader(){ layoutLogoHeader(); }
+
 let glowState={title:'none',logo:'none',desc:'none'};
 function updateGlowButtons(kind){
   ['none','light','dark'].forEach(mode=>{
@@ -901,25 +1054,22 @@ function updateGlowButtons(kind){
   });
 }
 function applyGlow(kind){
-  const mode=glowState[kind]||'none';
-  let el=null;
-
-  if(kind==='title'){
-    el=G('p-hdr');
-  }
-  if(kind==='desc'){
-    el=G('short-desc-box');
-  }
-  if(kind==='logo'){
-    el=G('logo-box')||document.querySelector('.logo-box');
-  }
-
-  if(!el)return;
-  el.classList.remove('glow-light','glow-dark');
-  if(mode!=='none')el.classList.add(`glow-${mode}`);
+  let mode=glowState[kind]||'none';
+  if(kind==='logo'&&logoHeaderSettings().show)mode='none';
+  const hosts=kind==='logo'
+    ?[G('logo-box'),G('school-logo-box')].filter(Boolean)
+    :[G(kind==='title'?'p-hdr':'short-desc-box')].filter(Boolean);
+  hosts.forEach(el=>{
+    el.classList.remove('glow-light','glow-dark');
+    if(mode!=='none')el.classList.add(`glow-${mode}`);
+  });
   updateGlowButtons(kind);
 }
 function setGlow(kind,mode){
+  if(kind==='logo'&&mode!=='none'&&logoHeaderSettings().show&&G('logo-frame-show')){
+    G('logo-frame-show').value='off';
+    layoutLogoHeader();
+  }
   glowState[kind]=mode;
   applyGlow(kind);
   scheduleAutosave();
@@ -942,6 +1092,9 @@ function applyDesign(){
   qs('.bq').forEach(e=>e.style.fontSize=SZ.q+'px');
   qs('.box textarea,.box input[type=text],.numbered-answer').forEach(e=>e.style.fontSize=SZ.t+'px');
   G('poster-students').style.color='#111';
+  if(!logoHeaderStrokeManual&&G('logo-frame-stroke'))G('logo-frame-stroke').value=border;
+  layoutLogoHeader();
+  applyGlow('logo');
 }
 function chSz(type,delta){
   const ranges={h:[24,54],q:[10,20],t:[9,17]};
@@ -951,6 +1104,13 @@ function chSz(type,delta){
 }
 function wireDesign(){
   ['bg-color','border-color','q-color','t-color','box-opacity'].forEach(id=>G(id).addEventListener('input',applyDesign));
+  ['logo-frame-show','logo-frame-ornament'].forEach(id=>G(id)?.addEventListener('change',()=>{
+    if(id==='logo-frame-show'&&G('logo-frame-show').value==='on'&&glowState.logo!=='none'){glowState.logo='none'}
+    applyDesign();scheduleAutosave();
+  }));
+  G('logo-frame-color')?.addEventListener('input',()=>{applyDesign();scheduleAutosave()});
+  G('logo-frame-stroke')?.addEventListener('input',()=>{logoHeaderStrokeManual=true;applyDesign();scheduleAutosave()});
+  G('logo-frame-opacity')?.addEventListener('input',()=>{applyDesign();scheduleAutosave()});
   G('bg-up').addEventListener('change',function(){
     if(!this.files?.[0])return;
     const r=new FileReader();
@@ -968,8 +1128,15 @@ function loadImg(inp,imgId,phId){
 function loadLogo(inp){
   if(!inp.files?.[0])return;
   const r=new FileReader();
-  r.onload=e=>{G('logo-img').src=e.target.result;G('logo-img').style.display='block';G('logo-txt').style.display='none';scheduleAutosave()};
+  r.onload=e=>{G('logo-img').src=e.target.result;G('logo-img').style.display='block';G('logo-txt').style.display='none';layoutLogoHeader();scheduleAutosave()};
   r.readAsDataURL(inp.files[0]);
+}
+async function schoolLogo(source){
+  const image=G('school-logo-img'),box=G('school-logo-box');
+  if(!image||!box)return;
+  box.hidden=true;image.removeAttribute('src');
+  if(source){image.src=source;try{await image.decode()}catch(_){ }box.hidden=false;}
+  layoutLogoHeader();applyGlow('logo');scheduleAutosave();
 }
 function autoWidth(inp){
   const m=document.createElement('span');
@@ -1003,9 +1170,13 @@ function clearPoster(){
   if(!confirm('לנקות את כל התוכן?'))return;
   qs('input[type=text], textarea').forEach(el=>{if(el.id!=='poster-students')el.value=''});
   G('poster-students').value='';
-  qs('#poster img').forEach(img=>{img.removeAttribute('src');img.classList.remove('show');if(img.id==='logo-img')img.style.display='none'});
-  qs('.iph').forEach(ph=>ph.style.display='flex');G('logo-txt').style.display='block';
-  setParts(1,[]);updateAllCombinedFields();renderFillPanel();clearAutosave();
+  qs('#poster img').forEach(img=>{
+    if(img.id==='logo-img'){img.src='images/logo.png?v=20261128-logo-header-v1';img.style.display='block';return}
+    if(img.id==='school-logo-img'){img.removeAttribute('src');G('school-logo-box').hidden=true;return}
+    img.removeAttribute('src');img.classList.remove('show');
+  });
+  qs('.iph').forEach(ph=>ph.style.display='flex');G('logo-txt').style.display='none';
+  setParts(1,[]);updateAllCombinedFields();renderFillPanel();layoutLogoHeader();clearAutosave();
 }
 
 setParts(1);
@@ -1016,10 +1187,14 @@ applyAllGlow();
 updateAllCombinedFields();
 renderFillPanel();
 wireAutosave();
-window.addEventListener('resize',()=>{positionFlowArrows();fitPreview()});
-window.addEventListener('beforeprint',()=>{if(G('poster'))G('poster').style.zoom='1'});
-window.addEventListener('afterprint',()=>{if(printTitleBackup){document.title=printTitleBackup;printTitleBackup=''}fitPreview()});
+window.addEventListener('resize',()=>{positionFlowArrows();fitPreview();layoutLogoHeader()});
+window.addEventListener('beforeprint',()=>{if(G('poster'))G('poster').style.zoom='1';layoutLogoHeader()});
+window.addEventListener('afterprint',()=>{if(printTitleBackup){document.title=printTitleBackup;printTitleBackup=''}fitPreview();layoutLogoHeader()});
+G('logo-img')?.addEventListener('load',()=>{layoutLogoHeader();applyGlow('logo')});
+G('school-logo-img')?.addEventListener('load',()=>{layoutLogoHeader();applyGlow('logo')});
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>layoutLogoHeader());const area=G('logo-header');if(area)ro.observe(area)}
 applyLayout('physical');
+layoutLogoHeader();
 autoWidth(G('poster-class'));autoWidth(G('poster-school'));
 fitPreview();
 setTimeout(offerRestoreDraft,120);
