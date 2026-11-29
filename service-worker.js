@@ -1,4 +1,4 @@
-const CACHE_NAME = 'premium-static-v50';
+const CACHE_NAME = 'premium-static-v52';
 const BASE = new URL(self.registration.scope).pathname;
 
 const CORE_ASSETS = [
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   BASE + 'manifest.json',
   BASE + 'pwa-register.js',
   BASE + 'styles/pwa.css',
+  BASE + 'central-bridge/index.html',
   BASE + 'premium web/index.html',
   BASE + 'premium web/team-questionnaire/index.html',
   BASE + 'premium web/team-questionnaire/v3-engine.js',
