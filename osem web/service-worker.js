@@ -1,4 +1,4 @@
-const CACHE_NAME = 'osem-static-v1';
+const CACHE_NAME = 'osem-static-v2';
 const BASE = new URL(self.registration.scope).pathname;
 
 const CORE_ASSETS = [
