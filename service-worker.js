@@ -1,4 +1,4 @@
-const CACHE_NAME = 'premium-static-v53';
+const CACHE_NAME = 'premium-static-v54';
 const BASE = new URL(self.registration.scope).pathname;
 
 const CORE_ASSETS = [

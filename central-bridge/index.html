@@ -3,44 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Premium · מעבר למערכת הפוסטרים המרכזית</title>
+  <title>Premium · מעבר לממשק הפוסטרים</title>
+  <meta http-equiv="refresh" content="0; url=https://taasiyeda2026.github.io/poster-prompt-pitch/app/premium/?mode=cloud">
+  <link rel="canonical" href="https://taasiyeda2026.github.io/poster-prompt-pitch/app/premium/?mode=cloud">
   <style>
     :root { --ink:#1a1a2e; --accent:#2d4a8a; --bg:#eef4ff; }
     body { margin:0; font:1.05rem/1.5 Heebo, system-ui, sans-serif; color:var(--ink); background:linear-gradient(180deg,#f7f9ff,var(--bg)); min-height:100vh; }
-    main { max-width:34rem; margin:0 auto; padding:2.5rem 1.25rem; }
-    h1 { font-size:1.6rem; margin:0 0 .5rem; }
-    p { margin:0 0 1rem; color:#334155; }
-    .actions { display:grid; gap:.65rem; margin-top:1.25rem; }
-    a.btn, button.btn { display:block; text-align:center; text-decoration:none; color:#fff; background:var(--accent); border:0; border-radius:.65rem; padding:.85rem 1rem; cursor:pointer; font:inherit; font-weight:700; }
-    a.secondary, button.secondary { background:transparent; color:var(--accent); border:1px solid var(--accent); }
-    .note { font-size:.9rem; color:#64748b; }
+    main { max-width:34rem; margin:0 auto; padding:2.5rem 1.25rem; text-align:center; }
+    a.btn { display:inline-block; text-decoration:none; color:#fff; background:var(--accent); border-radius:.65rem; padding:.85rem 1.2rem; font-weight:700; }
+    .note { margin-top:1rem; font-size:.9rem; color:#64748b; }
   </style>
 </head>
-<body data-program="premium" data-central-origin="https://taasiyeda2026.github.io/poster-prompt-pitch">
+<body>
 <main>
   <h1>Premium · יזמות טכנולוגית</h1>
-  <p>פתיחת התוכנית במנוע הפוסטרים המרכזי. העורכים הקיימים באתר הקורס נשארים פעילים.</p>
-  <div class="actions">
-    <button type="button" class="btn" data-module="poster">פוסטר מרכזי</button>
-    <button type="button" class="btn secondary" data-module="research">חקר</button>
-    <button type="button" class="btn secondary" data-module="prompt">פרומפט</button>
-    <button type="button" class="btn secondary" data-module="presentation">פרזנטציה</button>
-    <button type="button" class="btn secondary" data-module="pitch">פיץ׳</button>
-    <a class="btn secondary" href="../premium web/newsletter10.html">המשך באתר הקורס</a>
-  </div>
-  <p class="note">גפ״ן 960 ו־52279 · המנוע אינו משוכפל באתר זה.</p>
+  <p>מעבירים אותך לממשק הפוסטרים הייעודי לפרימיום.</p>
+  <p><a class="btn" href="https://taasiyeda2026.github.io/poster-prompt-pitch/app/premium/?mode=cloud">לממשק הפוסטרים</a></p>
+  <p class="note">גפ״ן 960 ו־52279</p>
 </main>
-<script type="module">
-  const root = document.body;
-  const origin = root.dataset.centralOrigin.replace(/\/$/, '');
-  const program = root.dataset.program;
-  for (const button of document.querySelectorAll('[data-module]')) {
-    button.addEventListener('click', () => {
-      const module = button.dataset.module;
-      const suffix = module === 'poster' ? `app/${program}/` : `app/${program}/${module}/`;
-      location.assign(`${origin}/${suffix}`);
-    });
-  }
-</script>
+<script>location.replace('https://taasiyeda2026.github.io/poster-prompt-pitch/app/premium/?mode=cloud');</script>
 </body>
 </html>
